@@ -1,11 +1,11 @@
 {
-  "percent": 18,
-  "pct": 18,
-  "stage": "合并冲突处理中",
-  "detail": "设置/启动器组已解完；图形与按钮组处理中；LM2 云构建管线已就绪",
-  "note": "设置/启动器组已解完；图形与按钮组处理中；LM2 云构建管线已就绪",
-  "updated_at": "2026-12-14T10:52:39+08:00",
-  "updated": "10:52:39",
+  "percent": 35,
+  "pct": 35,
+  "stage": "惊奇回归构建中",
+  "detail": "云构建 run 49201432904 已启动；本地全量测试对比进行中",
+  "note": "云构建 run 49201432904 已启动；本地全量测试对比进行中",
+  "updated_at": "2026-12-14T10:53:12+08:00",
+  "updated": "10:53:12",
   "steps": [
     {
       "label": "survey",
@@ -17,15 +17,15 @@
     },
     {
       "label": "合并到上游最新",
-      "state": "active"
+      "state": "done"
     },
     {
       "label": "本地验证",
-      "state": "pending"
+      "state": "active"
     },
     {
       "label": "惊奇回归构建",
-      "state": "pending"
+      "state": "active"
     },
     {
       "label": "LM2 云构建",
