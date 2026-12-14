@@ -1,11 +1,11 @@
 {
   "percent": 58,
   "pct": 58,
-  "stage": "LM2 云构建中（捕获修复第二轮）",
-  "detail": "run 49239415882 捕获 boot 已能存活满 30 秒，但卡在纹理上传完成等待（up_wait_zero），没观察到 shader。已补上传完成合成（提交 6f6be930），新 run 49241178427 已启动；惊奇回归同步重跑 49241184361",
+  "stage": "云端构建失败",
+  "detail": "看构建日志定位原因",
   "note": "run 49239415882 捕获 boot 已能存活满 30 秒，但卡在纹理上传完成等待（up_wait_zero），没观察到 shader。已补上传完成合成（提交 6f6be930），新 run 49241178427 已启动；惊奇回归同步重跑 49241184361",
-  "updated_at": "2026-12-14T16:19:30+08:00",
-  "updated": "16:19:30",
+  "updated_at": "2026-12-14T16:20:04+08:00",
+  "updated": "16:20:04",
   "steps": [
     {
       "label": "survey",
@@ -37,9 +37,9 @@
     }
   ],
   "run": {
-    "conclusion": "",
+    "conclusion": "failure",
     "startedAt": "2026-12-14T08:07:36Z",
-    "status": "in_progress",
+    "status": "completed",
     "url": "https://github.com/cxx1212/lm2-build/actions/runs/49241178427"
   }
 }
