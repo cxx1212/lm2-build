@@ -4,8 +4,8 @@
   "stage": "LM2 云构建中（已修虚拟 Mac 捕获）",
   "detail": "LM2 run 49237334923 已定位失败原因：GitHub 虚拟 Mac 的 paravirtual GPU 无 Metal 4，NVN 层在游戏首个内存池处 abort，GLSLC 捕获探针跑不起来。已修宿主（提交 163a99b5：捕获 boot 走 classic 启动、提交丢弃并合成完成，产品构建不受影响），新 run 49239415882 已启动；惊奇回归同步重跑（run 49239422299）确认宿主改动不破惊奇",
   "note": "LM2 run 49237334923 已定位失败原因：GitHub 虚拟 Mac 的 paravirtual GPU 无 Metal 4，NVN 层在游戏首个内存池处 abort，GLSLC 捕获探针跑不起来。已修宿主（提交 163a99b5：捕获 boot 走 classic 启动、提交丢弃并合成完成，产品构建不受影响），新 run 49239415882 已启动；惊奇回归同步重跑（run 49239422299）确认宿主改动不破惊奇",
-  "updated_at": "2026-12-14T16:05:12+08:00",
-  "updated": "16:05:12",
+  "updated_at": "2026-12-14T16:05:46+08:00",
+  "updated": "16:05:46",
   "steps": [
     {
       "label": "survey",
