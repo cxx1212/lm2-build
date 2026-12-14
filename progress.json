@@ -1,11 +1,11 @@
 {
-  "percent": 5,
-  "pct": 5,
-  "stage": "准备 rebase",
-  "detail": "进度仓库已就绪，备份分支并拉取上游最新",
-  "note": "进度仓库已就绪，备份分支并拉取上游最新",
-  "updated_at": "2026-12-14T10:32:12+08:00",
-  "updated": "10:32:12",
+  "percent": 8,
+  "pct": 8,
+  "stage": "rebase 进行中",
+  "detail": "已备份 oot-zh-v4，正在 rebase 11 个自有提交到上游 34b33417",
+  "note": "已备份 oot-zh-v4，正在 rebase 11 个自有提交到上游 34b33417",
+  "updated_at": "2026-12-14T10:32:44+08:00",
+  "updated": "10:32:44",
   "steps": [
     {
       "name": "进度条与仓库",
