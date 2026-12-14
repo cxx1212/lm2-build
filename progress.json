@@ -4,8 +4,8 @@
   "stage": "LM2 构建成功，交付上传中",
   "detail": "LM2 云构建 49243478655 成功：IPA 82,595,763 B 已校验（zip/romfs.id/金手指页/启动器开关/ARM32 section 全对），RomFS 6,508,187,677 B 已切 13 个分卷，正在上传 Drive 云端构建完成，下载产物中",
   "note": "LM2 云构建 49243478655 成功：IPA 82,595,763 B 已校验（zip/romfs.id/金手指页/启动器开关/ARM32 section 全对），RomFS 6,508,187,677 B 已切 13 个分卷，正在上传 Drive",
-  "updated_at": "2026-12-14T17:24:09+08:00",
-  "updated": "17:24:09",
+  "updated_at": "2026-12-14T17:24:44+08:00",
+  "updated": "17:24:44",
   "steps": [
     {
       "label": "survey",
