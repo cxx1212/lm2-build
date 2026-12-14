@@ -1,19 +1,19 @@
 {
-  "percent": 3,
-  "pct": 3,
-  "stage": "启动构建",
-  "detail": "创建进度仓库，准备 rebase",
-  "note": "创建进度仓库，准备 rebase",
-  "updated_at": "2026-12-14T02:31:45+08:00",
-  "updated": "02:31:45",
+  "percent": 5,
+  "pct": 5,
+  "stage": "准备 rebase",
+  "detail": "进度仓库已就绪，备份分支并拉取上游最新",
+  "note": "进度仓库已就绪，备份分支并拉取上游最新",
+  "updated_at": "2026-12-14T10:32:12+08:00",
+  "updated": "10:32:12",
   "steps": [
     {
       "name": "进度条与仓库",
-      "status": "running"
+      "status": "done"
     },
     {
       "name": "fork rebase 到上游最新",
-      "status": "pending"
+      "status": "running"
     },
     {
       "name": "本地静态验证",
