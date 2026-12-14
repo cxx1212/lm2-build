@@ -4,8 +4,8 @@
   "stage": "LM2 云构建中（已换加密 kit 路线）",
   "detail": "惊奇回归已通过（run 49211182114）；LM2 首个 run 49216735140 因夸克拉取 4GB 到海外 runner 超过 2 小时无进展已取消，改走加密 stage kit（GitHub release lm2-stage-1，8 片 AES-256，上传 26 分 52 秒实测完成）；新 run 49237334923 已启动，正在拉取 kit 并构建",
   "note": "惊奇回归已通过（run 49211182114）；LM2 首个 run 49216735140 因夸克拉取 4GB 到海外 runner 超过 2 小时无进展已取消，改走加密 stage kit（GitHub release lm2-stage-1，8 片 AES-256，上传 26 分 52 秒实测完成）；新 run 49237334923 已启动，正在拉取 kit 并构建",
-  "updated_at": "2026-12-14T15:47:07+08:00",
-  "updated": "15:47:07",
+  "updated_at": "2026-12-14T15:47:43+08:00",
+  "updated": "15:47:43",
   "steps": [
     {
       "label": "survey",
