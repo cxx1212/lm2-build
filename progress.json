@@ -1,35 +1,39 @@
 {
-  "percent": 12,
-  "pct": 12,
+  "percent": 18,
+  "pct": 18,
   "stage": "合并冲突处理中",
-  "detail": "最终树三方合并已启动，正在按文件组解冲突并保留填充/按钮/宽屏/金手指",
-  "note": "最终树三方合并已启动，正在按文件组解冲突并保留填充/按钮/宽屏/金手指",
-  "updated_at": "2026-12-14T10:40:16+08:00",
-  "updated": "10:40:16",
+  "detail": "设置/启动器组已解完；图形与按钮组处理中；LM2 云构建管线已就绪",
+  "note": "设置/启动器组已解完；图形与按钮组处理中；LM2 云构建管线已就绪",
+  "updated_at": "2026-12-14T10:40:48+08:00",
+  "updated": "10:40:48",
   "steps": [
     {
-      "name": "进度条与仓库",
-      "status": "done"
+      "label": "survey",
+      "state": "done"
     },
     {
-      "name": "fork rebase 到上游最新",
-      "status": "running"
+      "label": "进度条与备份",
+      "state": "done"
     },
     {
-      "name": "本地静态验证",
-      "status": "pending"
+      "label": "合并到上游最新",
+      "state": "active"
     },
     {
-      "name": "惊奇云构建回归",
-      "status": "pending"
+      "label": "本地验证",
+      "state": "pending"
     },
     {
-      "name": "路易吉2云构建",
-      "status": "pending"
+      "label": "惊奇回归构建",
+      "state": "pending"
     },
     {
-      "name": "产物校验与 Drive 交付",
-      "status": "pending"
+      "label": "LM2 云构建",
+      "state": "pending"
+    },
+    {
+      "label": "Drive 交付",
+      "state": "pending"
     }
   ]
 }
