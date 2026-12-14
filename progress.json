@@ -1,11 +1,11 @@
 {
   "percent": 60,
   "pct": 60,
-  "stage": "LM2 云构建中",
-  "detail": "惊奇回归已通过（run 49211182114，40 分钟，romfs 身份与定稿一致）；LM2 构建 run 49216735140 正在拉取游戏文件，该步偏慢，盯守中",
+  "stage": "云端构建失败",
+  "detail": "看构建日志定位原因",
   "note": "惊奇回归已通过（run 49211182114，40 分钟，romfs 身份与定稿一致）；LM2 构建 run 49216735140 正在拉取游戏文件，该步偏慢，盯守中",
-  "updated_at": "2026-12-14T15:08:17+08:00",
-  "updated": "15:08:17",
+  "updated_at": "2026-12-14T15:08:52+08:00",
+  "updated": "15:08:52",
   "steps": [
     {
       "label": "survey",
@@ -37,9 +37,9 @@
     }
   ],
   "run": {
-    "conclusion": "",
+    "conclusion": "cancelled",
     "startedAt": "2026-12-14T05:04:47Z",
-    "status": "in_progress",
+    "status": "completed",
     "url": "https://github.com/cxx1212/lm2-build/actions/runs/49216735140"
   }
 }
