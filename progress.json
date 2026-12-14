@@ -1,11 +1,11 @@
 {
-  "percent": 40,
-  "pct": 40,
-  "stage": "惊奇回归构建中",
-  "detail": "本地验证完成：全量测试与上游基线对比，仅剩环境类失败（上游同样失败）；回归 run 49201432904 排队中",
-  "note": "本地验证完成：全量测试与上游基线对比，仅剩环境类失败（上游同样失败）；回归 run 49201432904 排队中",
-  "updated_at": "2026-12-14T11:58:35+08:00",
-  "updated": "11:58:35",
+  "percent": 60,
+  "pct": 60,
+  "stage": "LM2 云构建中",
+  "detail": "惊奇回归已通过（run 49211182114，40 分钟，romfs 身份与定稿一致）；LM2 构建 run 49216735140 正在拉取游戏文件，该步偏慢，盯守中",
+  "note": "惊奇回归已通过（run 49211182114，40 分钟，romfs 身份与定稿一致）；LM2 构建 run 49216735140 正在拉取游戏文件，该步偏慢，盯守中",
+  "updated_at": "2026-12-14T13:39:41+08:00",
+  "updated": "13:39:41",
   "steps": [
     {
       "label": "survey",
@@ -25,15 +25,21 @@
     },
     {
       "label": "惊奇回归构建",
-      "state": "active"
+      "state": "done"
     },
     {
       "label": "LM2 云构建",
-      "state": "pending"
+      "state": "active"
     },
     {
       "label": "Drive 交付",
       "state": "pending"
     }
-  ]
+  ],
+  "run": {
+    "conclusion": "",
+    "startedAt": "2026-12-14T05:04:47Z",
+    "status": "in_progress",
+    "url": "https://github.com/cxx1212/lm2-build/actions/runs/49216735140"
+  }
 }
