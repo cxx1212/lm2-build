@@ -1,6 +1,7 @@
 # Luigi's Mansion 2 HD -> iPhone IPA, Mac-only build on a GitHub-hosted runner.
-# The game XCI is fetched at run time from the owner's Quark share; keys arrive
-# as base64 GitHub Actions secrets. No game files or keys live in this repo.
+# The game XCI arrives as an AES-256 encrypted stage kit in this repo's
+# lm2-stage-1 release (key is an Actions secret); keys arrive as base64
+# GitHub Actions secrets. No plain game files or keys live in this repo.
 name: lm2-iphone
 
 on:
@@ -38,10 +39,21 @@ jobs:
           df -h
           xcodebuild -version
           python3 --version
-      - name: Fetch game XCI from owner share
+      - name: Fetch encrypted stage kit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LM2_KIT_KEY: ${{ secrets.LM2_KIT_KEY }}
         run: |
-          mkdir -p stage/nsp
-          python3 lm2-build-repo/scripts/quark_fetch.py 7d10502b3b89 stage/nsp
+          T0=$(date +%s)
+          mkdir -p kitdl kitdec
+          gh release download lm2-stage-1 --pattern 'kit.tar.part-*.enc' --dir kitdl -R cxx1212/lm2-build
+          ls -la kitdl
+          echo "kit download took $(( $(date +%s) - T0 ))s"
+          for f in kitdl/kit.tar.part-*.enc; do
+            openssl enc -d -aes-256-cbc -pbkdf2 -in "$f" -out "kitdec/$(basename "${f%.enc}")" -pass env:LM2_KIT_KEY
+          done
+          cat kitdec/kit.tar.part-* > kit.tar
+          tar xf kit.tar
           ls -la stage/nsp
           python3 - <<'PY'
           import hashlib, json
