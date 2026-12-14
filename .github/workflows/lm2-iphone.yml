@@ -1,0 +1,124 @@
+# Luigi's Mansion 2 HD -> iPhone IPA, Mac-only build on a GitHub-hosted runner.
+# The game XCI is fetched at run time from the owner's Quark share; keys arrive
+# as base64 GitHub Actions secrets. No game files or keys live in this repo.
+name: lm2-iphone
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'cxx1212/nxnative ref to build'
+        required: true
+        default: 'lm2-rebase-20261214'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 240
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cxx1212/nxnative
+          ref: ${{ inputs.ref }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: lm2-build-repo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python deps
+        run: python3 -m pip install lz4 "capstone>=5,<6" fonttools zbic nsz backports.zstd zstandard requests
+      - name: Disk + toolchain
+        run: |
+          df -h
+          xcodebuild -version
+          python3 --version
+      - name: Fetch game XCI from owner share
+        run: |
+          mkdir -p stage/nsp
+          python3 lm2-build-repo/scripts/quark_fetch.py 7d10502b3b89 stage/nsp
+          ls -la stage/nsp
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          want = '1aba66ec4ae5d4fcfc17f49b8f29af00f2488cdd27b578f5895340a483fbcd94'
+          xcis = list(Path('stage/nsp').glob('*.xci'))
+          assert len(xcis) == 1, xcis
+          h = hashlib.sha256()
+          with open(xcis[0], 'rb') as f:
+              for chunk in iter(lambda: f.read(1024*1024), b''):
+                  h.update(chunk)
+          print('xci sha256', h.hexdigest())
+          assert h.hexdigest() == want, 'XCI hash mismatch'
+          print('XCI verified')
+          PY
+      - name: Install keys from secrets
+        env:
+          PROD_KEYS_B64: ${{ secrets.PROD_KEYS_B64 }}
+          TITLE_KEYS_B64: ${{ secrets.TITLE_KEYS_B64 }}
+        run: |
+          mkdir -p stage/keys
+          printf '%s' "$PROD_KEYS_B64" | base64 -d > stage/keys/prod.keys
+          printf '%s' "$TITLE_KEYS_B64" | base64 -d > stage/keys/title.keys
+          wc -c stage/keys/prod.keys stage/keys/title.keys
+      - name: Install build tools
+        run: brew install xcodegen glslang
+      - name: Build IPA
+        run: |
+          python3 scripts/build_ipa_from_nsp.py stage/nsp \
+            -k stage/keys/prod.keys \
+            --romfs separate \
+            --title-id 010048701995E000 \
+            --out work/LuigisMansion2HD.ipa \
+            --work-dir work/010048701995E000_build \
+            --keep-extracted
+      - name: Verify IPA zip
+        run: |
+          unzip -t work/LuigisMansion2HD.ipa > /dev/null && echo 'zip OK'
+          unzip -l work/LuigisMansion2HD.ipa | head -40
+          ls -la work/LuigisMansion2HD.ipa
+          shasum -a 256 work/LuigisMansion2HD.ipa
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: LuigisMansion2HD-ipa
+          path: work/LuigisMansion2HD.ipa
+          if-no-files-found: error
+      - name: Locate and verify RomFS image
+        if: always()
+        run: |
+          IMG="work/010048701995E000_build/extract/v0/RomFS.img"
+          if [ ! -f "$IMG" ]; then
+            echo "v0 image $IMG missing; falling back to the largest .img in the build dir"
+            IMG=$(find work/010048701995E000_build -name '*.img' -type f -exec stat -f '%z %N' {} \; | sort -rn | head -1 | cut -d' ' -f2-)
+          fi
+          echo "RomFS image: $IMG"
+          cp "$IMG" work/RomFS.img; ls -la work/RomFS.img
+          shasum -a 256 work/RomFS.img
+          WANT=$(unzip -p work/LuigisMansion2HD.ipa Payload/DmIOS.app/romfs.id)
+          GOT=$(python3 dm/tools/romfs_image.py --identity work/RomFS.img)
+          echo "want: $WANT"
+          echo "got:  $GOT"
+          WSIZE=$(echo "$WANT" | sed -n 's/.*size=\([0-9]*\).*/\1/p'); WINDEX=$(echo "$WANT" | sed -n 's/.*index=\([0-9a-f]*\).*/\1/p')
+          GSIZE=$(echo "$GOT" | sed -n 's/.*size=\([0-9]*\).*/\1/p'); GINDEX=$(echo "$GOT" | sed -n 's/.*index=\([0-9a-f]*\).*/\1/p')
+          if [ "$WSIZE" != "$GSIZE" ] || [ "$WINDEX" != "$GINDEX" ]; then echo "::error::RomFS identity mismatch (want size=$WSIZE index=$WINDEX, got size=$GSIZE index=$GINDEX)"; exit 1; fi
+          echo "RomFS identity verified against IPA romfs.id"
+      - name: Upload RomFS image
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LuigisMansion2HD-romfs
+          path: work/RomFS.img
+          if-no-files-found: warn
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lm2-build-logs
+          path: work/010048701995E000_build/logs
+          if-no-files-found: warn
