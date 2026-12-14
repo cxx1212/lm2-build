@@ -1,0 +1,35 @@
+{
+  "percent": 3,
+  "pct": 3,
+  "stage": "启动构建",
+  "detail": "创建进度仓库，准备 rebase",
+  "note": "创建进度仓库，准备 rebase",
+  "updated_at": "2026-12-14T02:31:45+08:00",
+  "updated": "02:31:45",
+  "steps": [
+    {
+      "name": "进度条与仓库",
+      "status": "running"
+    },
+    {
+      "name": "fork rebase 到上游最新",
+      "status": "pending"
+    },
+    {
+      "name": "本地静态验证",
+      "status": "pending"
+    },
+    {
+      "name": "惊奇云构建回归",
+      "status": "pending"
+    },
+    {
+      "name": "路易吉2云构建",
+      "status": "pending"
+    },
+    {
+      "name": "产物校验与 Drive 交付",
+      "status": "pending"
+    }
+  ]
+}
